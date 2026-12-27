@@ -16,11 +16,11 @@ I have six years of experience building production web applications. In my own t
 
 | Project | What it is (in one line) | Main tech |
 |---|---|---|
-| **Edge Desk (web and Android app)** | A trading-desk interface for paper trading Indian index options | Next.js, TypeScript, Capacitor |
-| **ReddyOS** ([sample view](https://reddy-os.vercel.app/demo)) | A personal hub for gym, steps, learning and daily plans, with an AI assistant | Next.js, TypeScript, Firebase, Capacitor |
-| **Iron Log** | A gym app that adjusts your training to how recovered you are | Next.js, Redux, Firebase, Capacitor |
-| **Closure** | A frontend interview practice app | React, TypeScript, Vite, Firebase |
 | **Developer portfolio and CMS** | My portfolio site with a private, owner-only content editor | Next.js 16, Firebase, NextAuth |
+| **Iron Log** | A gym app that adjusts your training to how recovered you are | Next.js, Redux, Firebase, Capacitor |
+| **ReddyOS** ([sample view](https://reddy-os.vercel.app/demo)) | A personal hub for gym, steps, learning and daily plans, with an AI assistant | Next.js, TypeScript, Firebase, Capacitor |
+| **Edge Desk (web and Android app)** | A trading-desk interface for paper trading Indian index options | Next.js, TypeScript, Capacitor |
+| **Closure** | A frontend interview practice app | React, TypeScript, Vite, Firebase |
 | **Edge Desk API** | The backend service that powers the desk | Python, FastAPI, WebSockets |
 | **Edge Lab (BANKNIFTY)** | A research lab that tests trading rules on five years of market data | Python, YAML configs |
 | **Edge Lab (NIFTY)** | A sister lab for the NIFTY index with stricter promotion rules | Python, YAML configs |
@@ -29,7 +29,56 @@ All trading projects are **paper trading only**. No real money is traded and non
 
 ---
 
-## 1. Edge Desk: web and Android app
+## 1. Developer portfolio and content system
+
+**In plain words:** my portfolio website at [portfolio.ravindra-devireddy.com](https://portfolio.ravindra-devireddy.com/), with a private admin area where I edit all of its content without redeploying.
+
+**What I built**
+- A public site in English and Arabic: project cards with short demo clips, client case studies, experience and a downloadable PDF resume.
+- An owner-only **CMS** with an accessible, focus-trapped edit modal, toast notifications and a command palette (Cmd/Ctrl + K) for quick navigation.
+- **Firebase** as the database (no custom backend server), with **NextAuth v5** login. Admin routes are protected twice: by middleware and by the layout.
+- **Redux Toolkit** with separate slices for each content area.
+- Written high-level and low-level design documents and architecture diagrams.
+
+**Stack:** Next.js 16 (App Router), TypeScript, Firebase, Redux Toolkit, NextAuth, Recharts, Vercel.
+
+---
+
+## 2. Iron Log: readiness-based gym coach
+
+**In plain words:** most gym apps are logbooks. Iron Log is a coach. It asks how you slept and how stressed you are, then adjusts how much training it recommends.
+
+**What I built**
+- A **readiness score** from sleep and stress, which tightens or relaxes your volume limits for the day.
+- A **body heatmap** with 21 muscle regions. Colours go from yellow to orange to red as fatigue builds during a session.
+- **Progressive overload targets** from your own history (for example "Target: 185 lbs x 8").
+- AI-generated session suggestions, saved workout templates, body-metric tracking and insights.
+- **Silent cloud sync** with Firebase, so nothing needs a manual save.
+- Web and Android (Capacitor) builds, with English and other locale routes.
+
+**Engineering idea:** *derived state.* Raw inputs (sets, sleep, weight) are stored as plain data and every insight is computed from them by pure functions. The screen can never disagree with the data.
+
+**Stack:** Next.js, TypeScript, Redux Toolkit, Firebase, Stripe, Capacitor.
+
+---
+
+## 3. ReddyOS: personal hub
+
+**In plain words:** one place for my gym, steps, learning and daily plans, connected to my other apps.
+
+**Try it:** [sample view with made-up data](https://reddy-os.vercel.app/demo), no account needed.
+
+**What I built**
+- A streaming **AI assistant** that answers only signed-in users and is rate limited per user.
+- Dashboard pages for today, health, learning, money and history. Workouts come from Iron Log and paper-trading results from Edge Desk.
+- An **Android app** (Capacitor) that syncs steps and checks in at saved places.
+- Gym reminders as push notifications, triggered by a scheduled Cloudflare Worker.
+
+**Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, Firebase, Storybook, Vitest, Vercel.
+
+---
+
+## 4. Edge Desk: web and Android app
 
 **In plain words:** a screen a trader would use to watch the market, see signals from a trading engine, and track a practice (paper) portfolio. The design rule is "the engine signals, you place the trade." It does not trade for you.
 
@@ -50,41 +99,7 @@ All trading projects are **paper trading only**. No real money is traded and non
 
 ---
 
-## 2. ReddyOS: personal hub
-
-**In plain words:** one place for my gym, steps, learning and daily plans, connected to my other apps.
-
-**Try it:** [sample view with made-up data](https://reddy-os.vercel.app/demo), no account needed.
-
-**What I built**
-- A streaming **AI assistant** that answers only signed-in users and is rate limited per user.
-- Dashboard pages for today, health, learning, money and history. Workouts come from Iron Log and paper-trading results from Edge Desk.
-- An **Android app** (Capacitor) that syncs steps and checks in at saved places.
-- Gym reminders as push notifications, triggered by a scheduled Cloudflare Worker.
-
-**Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS, Firebase, Storybook, Vitest, Vercel.
-
----
-
-## 3. Iron Log: readiness-based gym coach
-
-**In plain words:** most gym apps are logbooks. Iron Log is a coach. It asks how you slept and how stressed you are, then adjusts how much training it recommends.
-
-**What I built**
-- A **readiness score** from sleep and stress, which tightens or relaxes your volume limits for the day.
-- A **body heatmap** with 21 muscle regions. Colours go from yellow to orange to red as fatigue builds during a session.
-- **Progressive overload targets** from your own history (for example "Target: 185 lbs x 8").
-- AI-generated session suggestions, saved workout templates, body-metric tracking and insights.
-- **Silent cloud sync** with Firebase, so nothing needs a manual save.
-- Web and Android (Capacitor) builds, with English and other locale routes.
-
-**Engineering idea:** *derived state.* Raw inputs (sets, sleep, weight) are stored as plain data and every insight is computed from them by pure functions. The screen can never disagree with the data.
-
-**Stack:** Next.js, TypeScript, Redux Toolkit, Firebase, Stripe, Capacitor.
-
----
-
-## 4. Closure: interview practice
+## 5. Closure: interview practice
 
 **In plain words:** the app I use to practise frontend interview questions every day.
 
@@ -93,21 +108,6 @@ All trading projects are **paper trading only**. No real money is traded and non
 - Spaced repetition and course quizzes, with progress saved to the cloud.
 
 **Stack:** React, TypeScript, Vite, Firebase, Vercel.
-
----
-
-## 5. Developer portfolio and content system
-
-**In plain words:** my portfolio website at [portfolio.ravindra-devireddy.com](https://portfolio.ravindra-devireddy.com/), with a private admin area where I edit all of its content without redeploying.
-
-**What I built**
-- A public site in English and Arabic: project cards with short demo clips, client case studies, experience and a downloadable PDF resume.
-- An owner-only **CMS** with an accessible, focus-trapped edit modal, toast notifications and a command palette (Cmd/Ctrl + K) for quick navigation.
-- **Firebase** as the database (no custom backend server), with **NextAuth v5** login. Admin routes are protected twice: by middleware and by the layout.
-- **Redux Toolkit** with separate slices for each content area.
-- Written high-level and low-level design documents and architecture diagrams.
-
-**Stack:** Next.js 16 (App Router), TypeScript, Firebase, Redux Toolkit, NextAuth, Recharts, Vercel.
 
 ---
 
