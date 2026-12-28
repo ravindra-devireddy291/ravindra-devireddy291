@@ -17,7 +17,7 @@ I have six years of experience building production web applications. In my own t
 | Project | What it is (in one line) | Main tech |
 |---|---|---|
 | **Developer portfolio and CMS** | My portfolio site with a private, owner-only content editor | Next.js 16, Firebase, NextAuth |
-| **Iron Log** | A gym app that adjusts your training to how recovered you are | Next.js, Redux, Firebase, Capacitor |
+| **Iron Log** ([guest demo](https://gym.ravindra-devireddy.com/demo)) | A gym app that adjusts your training to how recovered you are | Next.js, Redux, Firebase, Capacitor |
 | **ReddyOS** ([sample view](https://reddy-os.vercel.app/demo)) | A personal hub for gym, steps, learning and daily plans, with an AI assistant | Next.js, TypeScript, Firebase, Capacitor |
 | **Edge Desk (web and Android app)** | A trading-desk interface for paper trading Indian index options | Next.js, TypeScript, Capacitor |
 | **Closure** | A frontend interview practice app | React, TypeScript, Vite, Firebase |
@@ -59,6 +59,8 @@ All trading projects are **paper trading only**. No real money is traded and non
 **Engineering idea:** *derived state.* Raw inputs (sets, sleep, weight) are stored as plain data and every insight is computed from them by pure functions. The screen can never disagree with the data.
 
 **Stack:** Next.js, TypeScript, Redux Toolkit, Firebase, Stripe, Capacitor.
+
+**Try it:** [guest demo with sample data](https://gym.ravindra-devireddy.com/demo), no account needed.
 
 ---
 
